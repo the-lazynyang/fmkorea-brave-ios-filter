@@ -1,0 +1,24 @@
+! Title: 에펨코리아 광고 차단 (아이폰용 브레이브)
+! Description: 아이폰용 브레이브에서 모바일 에펨코리아(m.fmkorea.com) 광고와 빈칸을 없애는 필터
+! Version: 2026.12.23.1
+! Expires: 1 day
+! Homepage: https://github.com/the-lazynyang/fmkorea-brave-ios-filter
+! License: Apache-2.0
+! Source: https://github.com/hooray804/adguard-gallery-filter (Apache-2.0, 일부 규칙 수정)
+
+! 광고 생성 막기
+m.fmkorea.com##+js(set, _make_power_link_identifier, noopFunc)
+fmkorea.com##+js(set, link_url, '')
+
+! 광고 숨기기 (원본의 *:is(...) 규칙을 둘로 나눔: 아이폰용 브레이브는 ':'로 시작하는 숨김 규칙을 무시함)
+m.fmkorea.com##.bd_lst_wrp > script + div:has(> p)
+m.fmkorea.com##.grayWidgetStyle_content_Wrapper > script + div:has(> p)
+m.fmkorea.com##script ~ div.bd_mobile.bd:matches-css(margin: /[0-5]px [0-5]px/):matches-css(padding: /[0-5]px/):remove()
+m.fmkorea.com##section.fmWidgetStyle2019.bd_mobile.bd:matches-css(margin: /[0-5]px [0-5]px/):matches-css(padding: /[0-5]px/):remove()
+
+! 광고 자리의 빈칸 접기
+m.fmkorea.com##div[style*='display:block !important;visibility:hidden;height']:style(min-height:0!important;max-height:0!important;)
+m.fmkorea.com##div[style*='display:inline-block !important;visibility:hidden']:style(min-height:0!important;max-height:0!important;)
+
+! filterslists-KO-brave와 함께 쓸 때 생기는 오차단 풀기 (원본 예외 규칙을 브레이브 문법으로 바꿈)
+m.fmkorea.com#@#*.bd.bd_mobile:not(:has(#bd_capture ~ #comment)):has(form[action="./"]:matches-css(height: auto)):remove()
